@@ -1,43 +1,42 @@
-import { useEffect, useLayoutEffect, useMemo, useState } from "react";
-import {
-  ActivityIndicator,
-  Alert,
-  Image,
-  KeyboardAvoidingView,
-  Platform,
-  Pressable,
-  ScrollView,
-  StyleSheet,
-  Text,
-  TextInput,
-  View,
-} from "react-native";
-import { useLocalSearchParams, useNavigation, useRouter } from "expo-router";
 import { Feather } from "@expo/vector-icons";
 import * as ImagePicker from "expo-image-picker";
 import * as Location from "expo-location";
+import { useLocalSearchParams, useNavigation, useRouter } from "expo-router";
+import { useEffect, useLayoutEffect, useMemo, useState } from "react";
+import {
+    ActivityIndicator,
+    Alert,
+    Image,
+    KeyboardAvoidingView,
+    Platform,
+    Pressable,
+    ScrollView,
+    StyleSheet,
+    Text,
+    TextInput,
+    View,
+} from "react-native";
 import MapView, { Marker, Region } from "react-native-maps";
 
 import {
-  apiCreatePoi,
-  apiGetPoi,
-  apiGetPoiImages,
-  apiListCategories,
-  apiUpdatePoi,
-  apiUpsertPoiImages,
+    apiCreatePoi,
+    apiGetPoi,
+    apiGetPoiImages,
+    apiListCategories,
+    apiUpdatePoi,
+    apiUpsertPoiImages,
 } from "@/src/api/client";
-import type { Category, Poi } from "@/src/api/types";
-import type { PoiImages } from "@/src/api/types";
+import type { Category, Poi, PoiImages } from "@/src/api/types";
 import { useAuth } from "@/src/auth/AuthProvider";
-import { Screen } from "@/src/components/Screen";
-import { PrimaryButton } from "@/src/components/PrimaryButton";
-import { SecondaryButton } from "@/src/components/SecondaryButton";
 import { Chip } from "@/src/components/Chip";
 import { IconPickerModal } from "@/src/components/IconPickerModal";
 import { ImageLightbox } from "@/src/components/ImageLightbox";
-import { theme } from "@/src/theme/theme";
-import { getSelectedSiteId } from "@/src/lib/secureStore";
+import { PrimaryButton } from "@/src/components/PrimaryButton";
+import { Screen } from "@/src/components/Screen";
+import { SecondaryButton } from "@/src/components/SecondaryButton";
 import { toUploadFileFromPickedAsset } from "@/src/lib/imageUpload";
+import { getSelectedSiteId } from "@/src/lib/secureStore";
+import { theme } from "@/src/theme/theme";
 
 function toOptionalFloat(s: string): number | null {
   const t = s.trim();
