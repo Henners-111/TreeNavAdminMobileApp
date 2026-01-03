@@ -236,7 +236,7 @@ export default function PoiFormScreen() {
     return pendingImages[slot]?.uri ?? (existingImages ? (existingImages as any)[slot] : null);
   }
 
-  async function useMyLocation(onlyIfEmpty: boolean) {
+  async function fetchMyLocation(onlyIfEmpty: boolean) {
     const latVal = toOptionalFloat(latitude);
     const lngVal = toOptionalFloat(longitude);
     if (onlyIfEmpty && latVal != null && lngVal != null) return;
@@ -269,7 +269,7 @@ export default function PoiFormScreen() {
 
   // Auto-fill with current user location if fields are empty (create mode by default; edit only if empty)
   useEffect(() => {
-    useMyLocation(true);
+    fetchMyLocation(true);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -505,7 +505,7 @@ export default function PoiFormScreen() {
                 Drag the pin to adjust. Or press “Use my location”.
               </Text>
               <Pressable
-                onPress={() => useMyLocation(false)}
+                onPress={() => fetchMyLocation(false)}
                 style={styles.myLocBtn}
                 disabled={locationStatus === "requesting"}
               >

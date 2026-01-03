@@ -1,15 +1,19 @@
 {
   "expo": {
-    "name": "NewTreeAdmin",
-    "slug": "NewTreeAdmin",
+    "name": "TreeNav Admin",
+    "slug": "treenav-admin",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "newtreeadmin",
+    "scheme": "treenav-admin",
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.hamzasalarian.treenav-admin",
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
     },
     "android": {
       "adaptiveIcon": {
@@ -45,6 +49,13 @@
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
-    }
+    },
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "f73f0360-c88c-49b4-a022-d866f157620a"
+      }
+    },
+    "owner": "hamzasalarian"
   }
 }
